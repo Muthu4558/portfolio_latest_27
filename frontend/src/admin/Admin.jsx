@@ -18,13 +18,16 @@ const Admin = () => {
   const [reason, setReason] = useState('')
 
   useEffect(() => {
-    document.title = 'Messages | Muthu Venkataraman'
     const robots = document.createElement('meta')
     robots.name = 'robots'
     robots.content = 'noindex'
     document.head.append(robots)
     return () => robots.remove()
   }, [])
+
+  useEffect(() => {
+    if (!session) document.title = 'Admin login | Muthu Venkataraman'
+  }, [session])
 
   const login = (next) => {
     sessionStorage.setItem(KEY, JSON.stringify(next))
