@@ -1,0 +1,207 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #0a1d35;
+  --color-deep: #061427;
+  --color-sea: #12405a;
+  --color-cobalt: #17608a;
+  --color-mist: #e6eff2;
+  --color-fog: #bdd2dc;
+  --color-pearl: #f7f0e6;
+  --color-gold: #ffb95e;
+  --color-coral: #ff7f66;
+  --color-mint: #4fd1a5;
+  --color-slate: #48616f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-deep);
+  }
+
+  body {
+    /* Seen while the 3D world loads, and on devices without 3D */
+    background: linear-gradient(#0b2142, #1d5a75 48%, #061427) fixed;
+    color: var(--color-navy);
+    overflow-x: clip;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3.5rem);
+}
+
+@utility heading {
+  font-size: clamp(2.1rem, 4.3vw, 3.9rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+/* Buttons are keys: they stand up from the page and sink when pressed. */
+@utility key {
+  --edge: #c67a24;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  border-radius: 0.9rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-gold);
+  color: var(--color-navy);
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 7px 0 var(--edge), 0 16px 22px rgb(3 12 24 / 0.35);
+  transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+
+  &:hover {
+    filter: brightness(1.07);
+  }
+
+  &:active {
+    transform: translateY(6px);
+    box-shadow: 0 1px 0 var(--edge), 0 4px 8px rgb(3 12 24 / 0.35);
+  }
+
+  &:disabled {
+    cursor: wait;
+    filter: grayscale(0.7);
+  }
+}
+
+@utility key-sea {
+  --edge: #0b2c40;
+  background: #1f6283;
+  color: #fff;
+}
+
+/* Text panels: they lean towards the 3D scene and swing away as you scroll. */
+@utility panel {
+  --turn: 0deg;
+  --depth: 0px;
+  --lean: 0deg;
+  color: #fff;
+  will-change: transform, opacity;
+  transform: perspective(1300px) translateZ(var(--depth)) rotateX(var(--turn)) rotateY(var(--lean));
+
+  @media (width < 64rem) {
+    border-radius: 1.5rem;
+    background: rgb(6 20 39 / 0.86);
+    padding: 1.4rem 1.3rem 1.6rem;
+  }
+}
+
+@utility field {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 2px solid #7f97a5;
+  background: #fff;
+  padding: 0.75rem 1rem;
+  color: var(--color-navy);
+
+  &::placeholder {
+    color: #5b7280;
+  }
+
+  &:focus-visible {
+    border-color: var(--color-cobalt);
+    outline-color: var(--color-cobalt);
+    outline-offset: 1px;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: #a8261a;
+    background: #fff3f0;
+  }
+}
+
+/* Navbar links roll over like a cube. */
+.roll {
+  display: block;
+  perspective: 500px;
+
+  & > span {
+    display: grid;
+    transform-style: preserve-3d;
+    transform: translateZ(-1.25rem);
+    transition: transform 0.35s cubic-bezier(0.3, 0.9, 0.3, 1);
+  }
+
+  & > span > span {
+    grid-area: 1 / 1;
+    display: grid;
+    height: 2.5rem;
+    place-items: center;
+    border-radius: 0.7rem;
+    padding-inline: 0.95rem;
+    backface-visibility: hidden;
+    transform: translateZ(1.25rem);
+  }
+
+  & > span > span:last-child {
+    transform: rotateX(-90deg) translateZ(1.25rem);
+    background: var(--color-gold);
+    color: var(--color-navy);
+  }
+
+  &:hover > span,
+  &[aria-current='true'] > span {
+    transform: translateZ(-1.25rem) rotateX(90deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & > span {
+      transition: none;
+    }
+  }
+}
+
+/* The full-screen phone menu swings open like a door. */
+.menu {
+  transform-origin: right center;
+
+  &[open] {
+    animation: open-door 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &[open] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes open-door {
+  from {
+    transform: perspective(1100px) rotateY(-75deg);
+  }
+}
+
+/* Solid 3D letters in the footer. */
+.solid-name {
+  color: var(--color-gold);
+  text-shadow: 0.006em 0.008em 0 #d98a36, 0.012em 0.016em 0 #cd7f2e, 0.018em 0.024em 0 #c07427, 0.024em 0.032em 0 #b26a21,
+    0.03em 0.04em 0 #a45f1b, 0.036em 0.048em 0 #955516, 0.042em 0.056em 0 #864b11, 0.05em 0.09em 0.09em rgb(0 0 0 / 0.5);
+}
